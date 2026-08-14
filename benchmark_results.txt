@@ -1,0 +1,16 @@
+TaskFlow Algorithm Benchmark Results
+
+Data Size: 10
+Insertion Sort Comparisons: 9
+Binary Search: {'index': 5, 'comparison_count': 3}
+Linear Search: {'index': 5, 'comparison_count': 6}
+
+Data Size: 500
+Insertion Sort Comparisons: 31259
+Binary Search: {'index': 169, 'comparison_count': 9}
+Linear Search: {'index': 250, 'comparison_count': 251}
+
+Data Size: 3000
+Insertion Sort Comparisons: 1820009
+Binary Search: {'index': 559, 'comparison_count': 11}
+Linear Search: {'index': 1500, 'comparison_count': 1501}

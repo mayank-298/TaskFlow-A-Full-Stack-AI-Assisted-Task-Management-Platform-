@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+    <div class="header-content">
+
+        <h1>🚀 TaskFlow</h1>
+
+        <div class="dashboard-line">
+            <span>Dashboard</span>
+            <span>·</span>
+            <span>Manage your tasks efficiently</span>
+        </div>
+
+        <div class="welcome-user">
+            <span class="user-logo">👤</span>
+            <span>Welcome Mayank</span>
+        </div>
+
+    </div>
+</header>
+
+
+    <main class="container">
+
+        <!-- TOP DASHBOARD -->
+        <div class="top-dashboard">
+
+            <!-- CREATE TASK -->
+            <form id="taskForm" class="card create-card">
+
+                <div class="section-title">
+                    <div class="title-icon">➕</div>
+                    <div>
+                        <h2>Create New Task</h2>
+                        <p>Add a task to your workflow</p>
+                    </div>
+                </div>
+
+                <label for="title">Task Title</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Enter task title"
+                >
+
+                <small id="titleError"></small>
+
+                <div class="form-row">
+
+                    <div>
+                        <label for="due_date">Due Date</label>
+
+                        <input
+                            type="date"
+                            id="due_date"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="priority">Priority</label>
+
+                        <select id="priority">
+                            <option value="low">Low</option>
+                            <option value="medium" selected>Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <label for="project_id">Project ID</label>
+
+                <input
+                    type="number"
+                    id="project_id"
+                    placeholder="Enter Project ID"
+                >
+
+                <button class="primary-btn" type="submit">
+                    Add Task
+                </button>
+
+            </form>
+
+
+            <!-- STATISTICS -->
+            <section class="card statistics-section">
+
+                <div class="section-title">
+                    <div class="title-icon">📊</div>
+
+                    <div>
+                        <h2>Task Overview</h2>
+                        <p>Your current task summary</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card total-card">
+                        <div class="stat-icon">📋</div>
+
+                        <div class="stat-info">
+                            <h3>Total Tasks</h3>
+                            <p id="totalTasks">0</p>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card completed-card">
+                        <div class="stat-icon">✅</div>
+
+                        <div class="stat-info">
+                            <h3>Completed</h3>
+                            <p id="completedTasks">0</p>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card pending-card">
+                        <div class="stat-icon">⏳</div>
+
+                        <div class="stat-info">
+                            <h3>Pending</h3>
+                            <p id="pendingTasks">0</p>
+                        </div>
+                    </div>
+
+
+                    <div class="stat-card priority-card">
+                        <div class="stat-icon">🔥</div>
+
+                        <div class="stat-info">
+                            <h3>High Priority</h3>
+                            <p id="highPriorityTasks">0</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- AI QUICK ADD -->
+        <section class="card quick-add-section">
+
+            <div class="section-title">
+                <div class="title-icon">✨</div>
+
+                <div>
+                    <h2>AI Quick Add</h2>
+                    <p>Describe your task naturally</p>
+                </div>
+            </div>
+
+            <div class="quick-add-row">
+
+                <input
+                    type="text"
+                    id="quickDescription"
+                    placeholder="e.g. Finish report tomorrow, urgent"
+                >
+
+                <input
+                    type="number"
+                    id="quickProjectId"
+                    placeholder="Project ID"
+                >
+
+                <button
+                    type="button"
+                    id="quickAddBtn"
+                    class="ai-btn"
+                >
+                    ✨ Add with AI
+                </button>
+
+            </div>
+
+            <p id="quickAddMessage"></p>
+
+        </section>
+
+
+        <!-- SEARCH & FILTER -->
+        <section class="card search-section">
+
+            <div class="section-title compact-title">
+                <div class="title-icon">🔍</div>
+
+                <div>
+                    <h2>Search & Filter</h2>
+                    <p>Find tasks quickly</p>
+                </div>
+            </div>
+
+            <div class="search-row">
+
+                <input
+                    type="text"
+                    id="searchStatus"
+                    placeholder="Status (Pending/Completed)"
+                >
+
+                <select id="searchPriority">
+                    <option value="">All Priorities</option>
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button
+                    type="button"
+                    id="searchBtn"
+                    class="primary-btn"
+                >
+                    Search
+                </button>
+
+                <button
+                    type="button"
+                    id="resetBtn"
+                    class="secondary-btn"
+                >
+                    Reset
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- TASK LIST -->
+        <section class="card task-section">
+
+            <div class="task-header">
+
+                <div class="section-title compact-title">
+
+                    <div class="title-icon">📋</div>
+
+                    <div>
+                        <h2>Task List</h2>
+                        <p>Manage your tasks</p>
+                    </div>
+
+                </div>
+
+
+                <!-- SORT BUTTONS -->
+                <div class="sort-controls">
+
+                    <span>Sort by Due Date</span>
+
+                    <button
+                        type="button"
+                        id="sortAscBtn"
+                        class="sort-btn"
+                    >
+                        ↑
+                    </button>
+
+                    <button
+                        type="button"
+                        id="sortDescBtn"
+                        class="sort-btn"
+                    >
+                        ↓
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div id="taskList"></div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+    <div class="footer-content">
+
+        <p class="footer-title">
+            © 2026 TaskFlow Dashboard
+        </p>
+
+        <p class="footer-tech">
+            Built with ❤️ using
+            <strong>FastAPI</strong>
+            <span>•</span>
+            <strong>PostgreSQL</strong>
+            <span>•</span>
+            <strong>SQLAlchemy</strong>
+            <span>•</span>
+            <strong>JavaScript</strong>
+        </p>
+
+    </div>
+</footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
